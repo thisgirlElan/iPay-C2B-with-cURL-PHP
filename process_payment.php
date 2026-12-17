@@ -13,7 +13,7 @@ $oid = substr(md5(uniqid(rand(), true)), 0, 7);
 $inv = "iPay" . substr(md5(uniqid(rand(), true)), 0, 7);
 
 $live = "0"; // Set to "1" on prod
-$vid = "test"; // Your vendor ID
+$vid = "vendor_id"; // Your vendor ID
 $cbk = "your-server-url/test_script/payment_callback.php"; // Your callback URL - this will display the callback as JSON on payment completion.
 $p1 = "";
 $p2 = "";
@@ -42,7 +42,7 @@ $fields = array(
 
 $datastring = implode('', $fields);
 
-$hashkey = "demoCHANGED"; // Change to your API KEY on prod
+$hashkey = "provided_key"; // Change to your API KEY on prod
 $generated_hash = hash_hmac('sha1', $datastring, $hashkey);
 
 $fields['hsh'] = $generated_hash;
